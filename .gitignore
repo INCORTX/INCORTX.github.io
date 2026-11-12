@@ -18,3 +18,12 @@ __pycache__/
 venv/
 env/
 .env
+
+# Credentials — real values live outside the repos in INCORTX/.secrets/
+.env
+.env.*
+!.env.example
+*.env
+.secrets/
+*.pem
+*.key
