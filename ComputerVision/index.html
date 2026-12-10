@@ -2,12 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Computer Vision · INCORTX</title>
-<meta http-equiv="refresh" content="0; url=session-00/slides.html">
-<link rel="canonical" href="session-00/slides.html">
-<script>location.replace("session-00/slides.html" + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_blank"><!-- every link opens in a new tab -->
+<title>Computer Vision</title>
+<!--
+  Course home: every session's slides, lab and practice in one place.
+  To add a session: fill in its entry in SESSIONS below (slides / lab / parts). Links are relative,
+  so the page works under / and under /dev/.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#0f1b2d;--body:#2b3645;--muted:#667085;--soft:#f5f7fa;--line:#e4e8ee;--gold:#855400;--gold-soft:#fbf1dc;
+  --coral:#e0533d;--teal:#0f766e;--violet:#6d5bd0;--display:'Space Grotesk','Plus Jakarta Sans',sans-serif;--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 64px;}
+/* site bar: the INCORTX Classes brand (back to the classes home) and a QR code for this page */
+.site{border-bottom:1px solid var(--line)}
+.site .in{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:800 15px var(--font);letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.brand span{font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
+.brand:hover span{color:var(--gold)}
+.hdr-btn{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.hdr-btn:hover,.hdr-btn[aria-expanded="true"]{color:var(--ink);background:var(--soft)}
+.hdr-btn:focus-visible{outline:2px solid var(--gold)}
+.hdr-btn svg{width:19px;height:19px}
+.qr-pop{position:fixed;z-index:60;right:max(16px,calc((100vw - 1040px) / 2 + 8px));width:252px;padding:18px 18px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 48px -16px rgba(15,27,45,.35);text-align:center}
+.qr-pop[hidden]{display:none}
+.qr-pop .qr-code{display:block;width:100%;height:auto;border-radius:10px}
+.qr-url{margin:10px 0 2px;font:500 11.5px/1.3 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.qr-note{margin:0;font-size:13px;color:var(--muted)}
+.qr-save{all:unset;box-sizing:border-box;margin-top:12px;width:100%;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--line);font:600 14px var(--display);color:var(--ink);cursor:pointer}
+.qr-save:hover{border-color:var(--gold)}
+.qr-save:focus-visible{outline:2px solid var(--gold)}
+.qr-save svg{width:17px;height:17px}
+@media (max-width:560px){.qr-pop{left:50%;right:auto;transform:translateX(-50%)}}
+.top{margin-bottom:24px;}
+.pill{display:inline-flex;align-items:center;gap:.5em;padding:.35em .9em;border-radius:999px;background:var(--gold-soft);color:var(--gold);font:600 12px var(--display);letter-spacing:.14em;text-transform:uppercase;}
+.pill::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--gold)}
+h1{font:700 clamp(36px,6vw,56px)/1 var(--display);color:var(--ink);letter-spacing:-.03em;margin:.35em 0 .25em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font:500 18px var(--display);color:var(--body);margin:0}
+.quick{display:grid;gap:10px}
+.qa{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.qa:hover{border-color:var(--gold);box-shadow:0 8px 20px -14px rgba(15,27,45,.4)}
+.qa b{display:block;font:700 16px var(--display)}
+.qa span{font-size:13.5px;color:var(--muted)}
+.qa i{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font:700 18px var(--display);font-style:normal}
+.milestones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13.5px}
+.milestones b{font-family:var(--display);color:var(--ink);margin-right:4px}
+.milestones span{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+h2{font:700 22px var(--display);color:var(--ink);margin:0 0 14px}
+.sessions{display:grid;gap:12px}
+.ses{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ses .num{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--gold);color:#fff;font:700 24px var(--display)}
+.ses .t{font:700 18px var(--display);color:var(--ink);margin:0}
+.ses .t small{font:500 13px var(--font);color:var(--muted);margin-left:8px}
+.ses .q{margin:4px 0 0;font-size:14.5px;color:var(--body);line-height:1.45}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--body);font-size:13px}
+.parts a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font:700 12px var(--display)}
+.parts a:hover{border-color:var(--gold)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font:600 14px var(--display);text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--gold);color:#fff}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.alt{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.alt:hover{border-color:var(--gold)}
+.btn.off{border:1px dashed var(--line);color:var(--muted);cursor:default}
+.ses.soon{background:var(--soft)}
+.ses.soon .num{background:#c9d1db}
+.ses.soon .t{color:var(--muted)}
+.foot{margin-top:36px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .ses{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px}
+  .ses .num{width:44px;height:44px;font-size:20px}
+  .acts{grid-column:1/-1;justify-content:flex-start}
+}
+.tsetbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.tsetbox summary{cursor:pointer;font:600 14px var(--display);color:var(--gold);list-style:none;display:inline-flex;align-items:center;gap:6px}
+.tsetbox summary::-webkit-details-marker{display:none}
+.tsetbox summary::before{content:"";width:0;height:0;border-left:6px solid var(--gold);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.tsetbox[open] summary::before{transform:rotate(90deg)}
+.tsetbox summary span{font:500 13px var(--font);color:var(--muted)}
+.tsetbox ol{margin:10px 0 0;padding-left:1.3em;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.tsetbox li{font-size:14px}
+.tsetbox li a{display:block;font-size:12.5px;text-decoration:none}
+@media (max-width:760px){.tsetbox ol{grid-template-columns:1fr}}
+</style>
 </head>
-<body style="font-family:system-ui,sans-serif;padding:40px;">
-<p>Opening <a href="session-00/slides.html">Computer Vision · Session 0</a> …</p>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../" target="_self">INCORTX<span>Classes</span></a>
+  <button type="button" class="hdr-btn" data-qr-toggle aria-expanded="false" aria-controls="qr-pop" aria-label="Show QR code for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M17 20.5h3.5V18M14.5 20.5v-2.5" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="qr-pop" id="qr-pop" role="dialog" aria-label="QR code for this page" hidden>
+  <svg class="qr-code" viewBox="-4 -4 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code for classes.incortx.com/ComputerVision"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h4v1h-4zM17 0h1v1h-1zM19 0h3v1h-3zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h2v1h-2zM14 1h4v1h-4zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h5v1h-5zM17 2h3v1h-3zM21 2h1v1h-1zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h2v1h-2zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h2v1h-2zM18 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h3v1h-3zM16 7h1v1h-1zM18 7h1v1h-1zM21 7h4v1h-4zM1 8h7v1h-7zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM27 8h2v1h-2zM32 8h1v1h-1zM1 9h5v1h-5zM8 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h2v1h-2zM22 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h2v1h-2zM8 10h3v1h-3zM12 10h1v1h-1zM14 10h2v1h-2zM18 10h1v1h-1zM20 10h2v1h-2zM25 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h2v1h-2zM4 11h1v1h-1zM7 11h3v1h-3zM11 11h5v1h-5zM19 11h7v1h-7zM28 11h5v1h-5zM1 12h2v1h-2zM5 12h4v1h-4zM10 12h1v1h-1zM15 12h1v1h-1zM18 12h2v1h-2zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h3v1h-3zM0 13h3v1h-3zM4 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM14 13h3v1h-3zM21 13h3v1h-3zM25 13h2v1h-2zM29 13h1v1h-1zM31 13h2v1h-2zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM12 14h1v1h-1zM15 14h3v1h-3zM20 14h1v1h-1zM25 14h2v1h-2zM28 14h2v1h-2zM31 14h1v1h-1zM0 15h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h4v1h-4zM13 15h1v1h-1zM15 15h8v1h-8zM25 15h2v1h-2zM28 15h3v1h-3zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h4v1h-4zM15 16h3v1h-3zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM7 17h1v1h-1zM10 17h1v1h-1zM13 17h2v1h-2zM17 17h5v1h-5zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h3v1h-3zM6 18h2v1h-2zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h5v1h-5zM20 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h3v1h-3zM5 19h1v1h-1zM8 19h1v1h-1zM12 19h5v1h-5zM19 19h1v1h-1zM21 19h2v1h-2zM24 19h1v1h-1zM27 19h4v1h-4zM32 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h4v1h-4zM14 20h3v1h-3zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h2v1h-2zM7 21h2v1h-2zM10 21h1v1h-1zM14 21h3v1h-3zM19 21h1v1h-1zM23 21h1v1h-1zM25 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM8 22h2v1h-2zM13 22h2v1h-2zM18 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM7 23h3v1h-3zM11 23h3v1h-3zM17 23h1v1h-1zM19 23h3v1h-3zM25 23h3v1h-3zM30 23h3v1h-3zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h2v1h-2zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM15 25h2v1h-2zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h2v1h-2zM12 26h1v1h-1zM15 26h2v1h-2zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM12 27h4v1h-4zM19 27h6v1h-6zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h2v1h-2zM16 28h4v1h-4zM22 28h1v1h-1zM24 28h6v1h-6zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h3v1h-3zM16 29h2v1h-2zM19 29h2v1h-2zM24 29h2v1h-2zM28 29h2v1h-2zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h2v1h-2zM14 30h1v1h-1zM20 30h2v1h-2zM23 30h1v1h-1zM26 30h2v1h-2zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h3v1h-3zM19 31h5v1h-5zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM9 32h1v1h-1zM14 32h2v1h-2zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h4v1h-4zM27 32h1v1h-1zM30 32h2v1h-2z" fill="#0B0D12"/></svg>
+  <p class="qr-url">classes.incortx.com/ComputerVision</p>
+  <p class="qr-note">Scan to open this course page</p>
+  <button type="button" class="qr-save" data-qr-save><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Save as SVG</button>
+</div>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <span class="pill">Computer Vision</span>
+      <h1>From <em>pixels</em> to foundation models</h1>
+      <p class="sub">Slides, labs, practice and assignment topics for every session.</p>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <b>Key weeks</b><span>Week 5 · start looking for a topic</span><span>Week 8 · project topic</span><span>Week 10 · problem pitch</span><span>Week 11 · proposal</span><span>Week 13 · demo</span><span>Week 14 · review</span><span>Week 15 · final exam</span>
+  </div>
+
+  <h2>Sessions</h2>
+  <div class="sessions" id="sessions"></div>
+
+  <p class="foot">Slides open in the browser — on a phone they turn into a scrolling page. Press <b>?</b> inside a deck for its keyboard shortcuts.</p>
+</div>
+
+<script>
+/* One entry per session. slides / lab: a link, or null while it is not published yet. parts: [letter, name] — each links to
+   that part's opener in the deck (#/part-x) and to its questions in the practice bank (#s<n><x>).
+   practice: false hides the button; a string is its own link. Session 1 has none (no questions of its own). */
+const SESSIONS = [
+  {n:1, week:1, title:'Orientation', q:'What does a computer see — and how does this course work?', slides:'session-01/slides.html', lab:null, brief:'assignments/', practice:false,
+   parts:[['A','What is computer vision?'],['B','The course'],['C','Grade & assignment'],['D','Project, final & weeks']]},
+  {n:2, week:2, title:'Image formation & sensing', q:'Where does an image come from — and what is lost on the way?', slides:'session-02/slides.html', lab:'session-02/lab/',
+   tset:{"set": "T2", "half": "A", "in": "session 3", "topics": [{"t": "Wide-angle and fisheye cameras", "v": "Wide Angle Cameras", "u": "https://www.youtube.com/watch?v=oYOpEkaeq_o"}, {"t": "HDR imaging and the camera response", "v": "Camera Response and HDR Imaging", "u": "https://www.youtube.com/watch?v=95DNdbxaIXE"}, {"t": "Animal eyes — how nature designs cameras", "v": "Animal Eyes", "u": "https://www.youtube.com/watch?v=fTF0TRtVwEY"}, {"t": "A brief history of imaging", "v": "A Brief History of Imaging", "u": "https://www.youtube.com/watch?v=SWs9LQzpcN8"}, {"t": "Depth from focus and defocus", "v": "Depth from Defocus — overview", "u": "https://www.youtube.com/watch?v=_PfKnkGAcuc"}, {"t": "Structured light and time-of-flight", "v": "Active Illumination Methods — overview", "u": "https://www.youtube.com/watch?v=BpiQvQ0HrQs"}, {"t": "Radiometry and reflectance", "v": "Radiometry and Reflectance — overview", "u": "https://www.youtube.com/watch?v=BEGMPLcnM2Q"}, {"t": "Photometric stereo", "v": "Photometric Stereo — overview", "u": "https://www.youtube.com/watch?v=BfdwTytaBYI"}]},
+   parts:[['A','Pinhole'],['B','Lenses'],['C','Sensors'],['D','Colour']]},
+  {n:3, week:3, title:'Image processing & filtering', q:'How can weighting the neighbours blur, find edges and remove noise?', slides:'session-03/slides.html', lab:'session-03/lab/',
+   tset:{"set": "T3", "half": "B", "in": "session 4", "topics": [{"t": "Median and bilateral filters", "v": "Non-Linear Image Filters", "u": "https://www.youtube.com/watch?v=7FP7ndMEfsc"}, {"t": "Template matching by correlation", "v": "Template Matching by Correlation", "u": "https://www.youtube.com/watch?v=1_hwFc8PXVE"}, {"t": "The Laplacian and the Canny edge detector", "v": "Edge Detection Using Laplacian", "u": "https://www.youtube.com/watch?v=uNP6ZwQ3r6A"}, {"t": "Deconvolution — undoing blur", "v": "Deconvolution", "u": "https://www.youtube.com/watch?v=f-IINpceX6k"}, {"t": "Binary images and morphology", "v": "Binary Images — overview", "u": "https://www.youtube.com/watch?v=COxRYLrsscc"}, {"t": "Segmentation with k-means and mean-shift", "v": "Segmentation as Clustering", "u": "https://www.youtube.com/watch?v=TRr8TGIk50c"}, {"t": "Graph-based segmentation", "v": "Graph Based Segmentation", "u": "https://www.youtube.com/watch?v=2IVAznQwdS4"}, {"t": "Filter banks and texture", "v": "Torralba, Isola & Freeman — ch. 22, Filter Banks", "u": "https://visionbook.mit.edu/spatial_filter_sets.html"}]},
+   parts:[['A','Convolution'],['B','Smoothing'],['C','Edges'],['D','Frequency']]},
+  {n:4, week:4, title:'Neural networks → CNNs', q:'If we do not design the kernel, how does the data choose it?', slides:'session-04/slides.html', lab:'session-04/lab/',
+   tset:{"set": "T4", "half": "A", "in": "session 5", "topics": [{"t": "Backpropagation, step by step", "v": "Torralba, Isola & Freeman — ch. 14, Backpropagation", "u": "https://visionbook.mit.edu/backpropagation.html"}, {"t": "Batch normalization", "v": "Prince, Understanding Deep Learning — §11.4", "u": "https://udlbook.github.io/udlbook/"}, {"t": "Regularization and dropout", "v": "Prince, Understanding Deep Learning — ch. 9", "u": "https://udlbook.github.io/udlbook/"}, {"t": "Optimizers: SGD, momentum, Adam", "v": "Torralba, Isola & Freeman — ch. 10, Gradient-Based Learning", "u": "https://visionbook.mit.edu/gradient_descent.html"}, {"t": "Visualizing and understanding CNNs", "v": "Olah, Mordvintsev & Schubert — Feature Visualization (Distill)", "u": "https://distill.pub/2017/feature-visualization/"}, {"t": "Adversarial examples", "v": "Goodfellow, Shlens & Szegedy (2014) — Explaining and Harnessing Adversarial Examples", "u": "https://arxiv.org/abs/1412.6572"}, {"t": "The problem of generalization", "v": "Torralba, Isola & Freeman — ch. 11", "u": "https://visionbook.mit.edu/problem_of_generalization.html"}, {"t": "Transfer learning and domain adaptation", "v": "Torralba, Isola & Freeman — ch. 37", "u": "https://visionbook.mit.edu/transfer_learning.html"}]},
+   parts:[['A','Neurons'],['B','Learning'],['C','CNNs'],['D','Deeper']]},
+  {n:5, week:5, title:'Attention, ViT & CLIP', q:'How can a model look beyond the neighbours — and name things it never saw in training?', slides:'session-05/slides.html', lab:'session-05/lab/',
+   tset:{"set": "T5", "half": "B", "in": "session 6", "topics": [{"t": "DINOv2 — features without labels", "v": "Oquab et al. (2023), DINOv2", "u": "https://arxiv.org/abs/2304.07193"}, {"t": "Swin Transformer — a ViT with a pyramid", "v": "Liu et al. (2021), Swin Transformer", "u": "https://arxiv.org/abs/2103.14030"}, {"t": "Vision-language models", "v": "Torralba, Isola & Freeman — ch. 51, Vision and Language", "u": "https://visionbook.mit.edu/VLMs.html"}, {"t": "Bias in image data", "v": "Torralba, Isola & Freeman — ch. 35, Data Bias and Shift", "u": "https://visionbook.mit.edu/bias_and_shift.html"}, {"t": "Transformers: from language to vision", "v": "Vaswani et al. (2017), Attention Is All You Need", "u": "https://arxiv.org/abs/1706.03762"}, {"t": "Recurrent networks and image captioning", "v": "Torralba, Isola & Freeman — ch. 25, Recurrent Neural Nets", "u": "https://visionbook.mit.edu/recurrent_neural_nets.html"}, {"t": "Perceptual grouping", "v": "Torralba, Isola & Freeman — ch. 31, Perceptual Grouping", "u": "https://visionbook.mit.edu/perceptual_organization.html"}]},
+   parts:[['A','Attention'],['B','ViT'],['C','No labels'],['D','CLIP']]},
+  {n:6, week:6, title:'Local features & matching', q:'Do two images show the same point — and how do we trust matches when most are wrong?', slides:'session-06/slides.html', lab:'session-06/lab/',
+   tset:{"set": "T6", "half": "A", "in": "session 7", "topics": [{"t": "Hough transform and generalized Hough", "v": "Nayar — Hough Transform (First Principles)", "u": "https://www.youtube.com/watch?v=XRBc_xkZREg"}, {"t": "Fitting lines and curves", "v": "Nayar — Fitting Lines and Curves", "u": "https://www.youtube.com/watch?v=QQI4jUYRUc8"}, {"t": "Active contours", "v": "Nayar — Active Contours", "u": "https://www.youtube.com/watch?v=FROJUMk9P3Y"}, {"t": "Learned features: SuperPoint", "v": "DeTone, Malisiewicz & Rabinovich (2018), SuperPoint", "u": "https://arxiv.org/abs/1712.07629"}, {"t": "Learned matching: LightGlue", "v": "Lindenberger et al. (2023), LightGlue", "u": "https://arxiv.org/abs/2306.13643"}, {"t": "Appearance matching with PCA", "v": "Nayar — Appearance Matching (overview)", "u": "https://www.youtube.com/watch?v=SQsukhxl31w"}, {"t": "Face detection: Haar features and the integral image", "v": "Nayar — Haar Features for Face Detection", "u": "https://www.youtube.com/watch?v=ZSqg-fZJ9tQ"}]},
+   parts:[['A','Corners'],['B','Scale'],['C','Matching'],['D','RANSAC']]},
+  {n:7, week:7, title:'Transforms, cameras, stereo', q:'How are two views of one scene related — and how do two cameras measure depth?', slides:'session-07/slides.html', lab:'session-07/lab/',
+   tset:{"set": "T7", "half": "B", "in": "session 8", "topics": [{"t": "Camera calibration", "v": "Nayar — Camera Calibration (First Principles)", "u": "https://www.youtube.com/watch?v=GUbWsXU1mac"}, {"t": "Estimating the fundamental matrix", "v": "Nayar — Estimating Fundamental Matrix", "u": "https://www.youtube.com/watch?v=izpYAwJ0Hlw"}, {"t": "Structure from motion and COLMAP", "v": "Nayar — Structure from Motion (overview)", "u": "https://www.youtube.com/watch?v=oIvg7sbJRIA"}, {"t": "SLAM: mapping while moving", "v": "Stachniss — Introduction to SLAM", "u": "https://www.youtube.com/watch?v=NW8hUcbjuIQ"}, {"t": "Single view metrology", "v": "Torralba, Isola & Freeman — Single View Metrology", "u": "https://visionbook.mit.edu/3d_scene_understanding_single_view.html"}, {"t": "Monocular depth: Depth Anything", "v": "Yang et al. (2024), Depth Anything", "u": "https://arxiv.org/abs/2401.10891"}, {"t": "3D from two photos without calibration: DUSt3R", "v": "Wang et al. (2024), DUSt3R", "u": "https://arxiv.org/abs/2312.14132"}]},
+   parts:[['A','Transforms'],['B','Homography'],['C','Camera'],['D','Stereo']]},
+  {n:8, week:8, title:'Detection & segmentation', q:'What is there, where, and which pixels — and can a prompt answer without training?', slides:'session-08/slides.html', lab:'session-08/lab/',
+   tset:{"set": "T8", "half": "A", "in": "session 9", "topics": [{"t": "Beyond YOLO: Faster R-CNN and DETR", "v": "Carion et al. (2020), DETR", "u": "https://arxiv.org/abs/2005.12872"}, {"t": "SAM 2: segmenting video", "v": "Ravi et al. (2024), SAM 2", "u": "https://arxiv.org/abs/2408.00714"}, {"t": "Instance segmentation and pose", "v": "EECS 498 — Lecture 16: Detection and Segmentation", "u": "https://www.youtube.com/watch?v=9AyMR4IhSWQ"}, {"t": "Medical image segmentation", "v": "Ronneberger et al. (2015), U-Net", "u": "https://arxiv.org/abs/1505.04597"}, {"t": "Edge deployment: ONNX, quantisation, phones", "v": "ONNX Runtime documentation", "u": "https://onnxruntime.ai/docs/"}, {"t": "Auto-labelling with foundation models", "v": "Liu et al. (2023), Grounding DINO", "u": "https://arxiv.org/abs/2303.05499"}, {"t": "Privacy and person detection", "v": "Torralba, Isola & Freeman — Computer Vision and Society", "u": "https://visionbook.mit.edu/fairness.html"}]},
+   parts:[['A','Metrics'],['B','Detection'],['C','Segmentation'],['D','Open vocabulary']]},
+  {n:9, week:9, title:'Motion & video', q:'What moves, which way — and how do we follow the same object across frames?', slides:'session-09/slides.html', lab:'session-09/lab/',
+   tset:{"set": "T9", "half": "B", "in": "week 10", "topics": [{"t": "Learned optical flow: RAFT", "v": "Teed & Deng (2020), RAFT", "u": "https://arxiv.org/abs/2003.12039"}, {"t": "Background modelling with Gaussian mixtures", "v": "First Principles of CV — Gaussian Mixture Model", "u": "https://www.youtube.com/watch?v=0nz8JMyFF14"}, {"t": "Video understanding", "v": "EECS 498 — Lecture 18: Videos", "u": "https://www.youtube.com/watch?v=A9D6NXBJdwU"}, {"t": "The Kalman filter in SORT and ByteTrack", "v": "Bewley et al. (2016), SORT", "u": "https://arxiv.org/abs/1602.00763"}, {"t": "Multi-camera tracking", "v": "Cherdchusakulchai et al. (2024), CVPR Workshops", "u": "https://openaccess.thecvf.com/content/CVPR2024W/AICity/html/Cherdchusakulchai_Online_Multi-camera_People_Tracking_with_Spatial-temporal_Mechanism_and_Anchor-feature_Hierarchical_CVPRW_2024_paper.html"}, {"t": "Diffusion and text-to-image", "v": "Ho, Jain & Abbeel (2020), DDPM", "u": "https://arxiv.org/abs/2006.11239"}, {"t": "Neural 3D: NeRF and Gaussian splatting", "v": "Mildenhall et al. (2020), NeRF", "u": "https://arxiv.org/abs/2003.08934"}]},
+   parts:[['A','Optical flow'],['B','Lucas–Kanade'],['C','Tracking'],['D','Putting it together']]},
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('sessions').innerHTML = SESSIONS.map(s=>{
+  const ready=!!s.slides;
+  const parts=s.parts.length ? `<div class="parts">${s.parts.map(([L,name])=>
+    `<a href="${s.slides}#/part-${L.toLowerCase()}" title="Slides: part ${L}"><b>${L}</b>${esc(name)}</a>`).join('')}</div>` : '';
+  const acts = ready
+    ? `<a class="btn main" href="${s.slides}">Slides</a>`
+      + (s.lab ? `<a class="btn alt" href="${s.lab}">Lab</a>` : (s.n>1 ? `<span class="btn off">Lab soon</span>` : ''))
+      + (s.parts.length && s.practice!==false ? `<a class="btn alt" href="${typeof s.practice==='string' ? s.practice : `practice/#s${s.n}`}">Practice</a>` : '')
+      + (s.brief ? `<a class="btn alt" href="${s.brief}">Assignments &amp; project</a>` : '')
+    : `<span class="btn off">Coming</span>`;
+  const tset = s.tset ? `<details class="tsetbox"><summary>Assignment topics · ${s.tset.set} <span>— half ${s.tset.half} presents in ${s.tset.in}</span></summary><ol>${s.tset.topics.map(x=>
+      `<li>${esc(x.t)}<a href="${x.u}" target="_blank" rel="noopener">Start: ${esc(x.v)} (Nayar)</a></li>`).join('')}</ol></details>` : '';
+  return `<div class="ses${ready?'':' soon'}" id="session-${s.n}">
+    <div class="num">${s.n}</div>
+    <div><p class="t">${esc(s.title)}<small>week ${s.week}</small></p><p class="q">${esc(s.q)}</p>${parts}${tset}</div>
+    <div class="acts">${acts}</div></div>`;
+}).join('');
+</script>
+<script>
+// QR code for the live course page (the same code on /dev/): show/hide from the bar, save as SVG
+(() => {
+  const btn = document.querySelector('[data-qr-toggle]'), pop = document.getElementById('qr-pop');
+  const set = (open) => {
+    if (open) pop.style.top = Math.max(8, document.querySelector('.site').getBoundingClientRect().bottom + 8) + 'px';
+    pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', (open ? 'Hide' : 'Show') + ' QR code for this page');
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); set(pop.hidden); });
+  pop.querySelector('[data-qr-save]').addEventListener('click', () => {
+    const svg = pop.querySelector('.qr-code').cloneNode(true);
+    svg.removeAttribute('class'); svg.setAttribute('width', '100mm'); svg.setAttribute('height', '100mm');
+    const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'incortx-computer-vision-qr.svg'; a.target = '_self';
+    pop.appendChild(a); a.click(); a.remove();   // inside the card, so its click does not count as a click elsewhere
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
