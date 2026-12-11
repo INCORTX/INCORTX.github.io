@@ -17,9 +17,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 <style>
 :root{
+  /* Advanced Project palette: names kept from the CV shell, hues differ from CV gold, SP violet, DA blue and brand teal.
+     gold = raspberry (main), teal = green, violet = slate, coral = orange */
   --bg:#ffffff; --ink:#0f1b2d; --body:#2b3645; --muted:#667085; --soft:#f5f7fa; --line:#e4e8ee;
-  --gold:#855400; --gold-soft:#fbf1dc; --coral:#e0533d; --coral-soft:#fdeeea;
-  --teal:#0f766e; --teal-soft:#e6f4f2; --violet:#6d5bd0; --violet-soft:#f0edfc; --navy:#0f1b2d;
+  --gold:#a31d5d; --gold-soft:#fbe9f1; --coral:#c2570c; --coral-soft:#fdf0e4;
+  --teal:#3f7d20; --teal-soft:#edf6e7; --violet:#566579; --violet-soft:#eef1f5; --navy:#0f1b2d;
   --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --display:'Space Grotesk','Plus Jakarta Sans',sans-serif;
   --font-th:'Anuphan','Plus Jakarta Sans',sans-serif;
@@ -92,7 +94,7 @@ html.reading .pgno{display:none;}
 .th{font-family:var(--font-th);color:var(--gold);font-weight:500;}
 
 /* Try it */
-.tryit{border:1px solid #bfe3de;border-left:6px solid var(--teal);border-radius:12px;padding:.65em .9em;background:var(--teal-soft);font-size:.72em;line-height:1.45;}
+.tryit{border:1px solid #c9e2b9;border-left:6px solid var(--teal);border-radius:12px;padding:.65em .9em;background:var(--teal-soft);font-size:.72em;line-height:1.45;}
 .tryit .tag{display:table;font-family:var(--display);font-weight:700;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;font-size:.62em;margin-bottom:.45em;}
 .tryit details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--display);font-weight:600;font-size:.85em;color:var(--teal);list-style:none;}
 .tryit details summary::-webkit-details-marker{display:none;}
@@ -100,10 +102,10 @@ html.reading .pgno{display:none;}
 .tryit details[open] summary::before{transform:rotate(90deg);}
 
 /* flashback */
-.flashback{border:1px solid #d9d2f6;border-left:6px solid var(--violet);background:var(--violet-soft);border-radius:12px;padding:.65em .9em;font-size:.72em;line-height:1.45;}
+.flashback{border:1px solid #d3dae3;border-left:6px solid var(--violet);background:var(--violet-soft);border-radius:12px;padding:.65em .9em;font-size:.72em;line-height:1.45;}
 .flashback::before{content:"Flashback";display:block;font-family:var(--display);font-weight:700;color:var(--violet);letter-spacing:.14em;text-transform:uppercase;font-size:.62em;margin-bottom:.4em;}
 /* key idea: same box shape, gold, label from data-label */
-.keyidea{border:1px solid #ead7ac;border-left:6px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:.65em .9em;font-size:.72em;line-height:1.45;}
+.keyidea{border:1px solid #efc3d7;border-left:6px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:.65em .9em;font-size:.72em;line-height:1.45;}
 .keyidea::before{content:attr(data-label);display:block;font-family:var(--display);font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.62em;margin-bottom:.4em;}
 
 /* Colab button */
@@ -138,7 +140,7 @@ html.reading .pgno{display:none;}
 .title-slide .contact a{color:inherit;text-decoration:none;}
 .title-slide .contact a:hover{color:var(--gold);}
 .title-slide .contact span+span::before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:#c3cad4;margin:0 .9em 0 -.8em;vertical-align:middle;}
-.title-slide .art{margin:0;padding:34px 34px 22px;border-radius:30px;background-color:var(--gold-soft);background-image:radial-gradient(rgba(133, 84, 0,.16) 1.4px,transparent 1.6px);background-size:22px 22px;}
+.title-slide .art{margin:0;padding:34px 34px 22px;border-radius:30px;background-color:var(--gold-soft);background-image:radial-gradient(rgba(163, 29, 93,.16) 1.4px,transparent 1.6px);background-size:22px 22px;}
 #titleArt{display:block;width:100%;height:auto;border-radius:16px;background:#fff;box-shadow:0 18px 40px -22px rgba(15,27,45,.35),0 0 0 1px var(--line);}
 @media print{#titleArt{box-shadow:0 0 0 1px var(--line);}.title-slide .art{background-image:none;}}
 html.print-pdf #titleArt{box-shadow:0 0 0 1px var(--line);}
@@ -152,7 +154,7 @@ html.reading .title-slide .art{padding:18px 18px 12px;border-radius:20px;}
 .cols.today{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2em;}
 .reveal .steps{list-style:none;margin:0;padding:0;counter-reset:st;position:relative;}
 /* connector: one segment per item, from this circle's centre to the next — in the li's own em so it stays centred at any size */
-.steps li:not(:last-child)::after{content:"";position:absolute;left:calc(.855em - 1px);top:50%;height:100%;width:2px;background:#e2c88f;}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:calc(.855em - 1px);top:50%;height:100%;width:2px;background:#e6a9c4;}
 .steps li{counter-increment:st;position:relative;margin:0;padding:.5em 0 .5em 2.7em;font-size:.8em;line-height:1.35;color:var(--ink);}
 .steps li::before{content:counter(st);position:absolute;left:0;top:50%;transform:translateY(-50%);box-sizing:border-box;z-index:1;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--gold);font-family:var(--display);font-weight:700;font-size:.9em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff;}
 .goals{display:grid;gap:.5em;}
@@ -195,7 +197,7 @@ html.reading .map .fw b{font-size:12px;}
 .map .s i{font-style:normal;flex:0 0 1.6em;height:1.6em;border-radius:50%;background:var(--c);color:#fff;font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9em;}
 .after{display:flex;gap:.6em;margin-top:.8em;}
 .after>.keyidea{flex:1;font-size:.66em;}
-.keyidea.coral{border-color:#f3c9c0;border-left-color:var(--coral);background:var(--coral-soft);}
+.keyidea.coral{border-color:#f2cfae;border-left-color:var(--coral);background:var(--coral-soft);}
 .keyidea.coral::before{color:var(--coral);}
 html.reading .after{flex-direction:column;}
 
@@ -340,9 +342,9 @@ html.reading .scale.mini{grid-template-columns:repeat(2,minmax(0,1fr));}
 /* project rubric: full criteria in small type */
 .tl.tl7{grid-template-columns:repeat(7,minmax(0,1fr));}
 .tl.tl8{grid-template-columns:repeat(8,minmax(0,1fr));}
-.pitch{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .5em;background:var(--coral-soft);border:1px solid #f3c9c0;border-radius:10px;padding:.3em .6em;margin:0 0 .45em;font-size:.44em;line-height:1.3;}
+.pitch{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .5em;background:var(--coral-soft);border:1px solid #f2cfae;border-radius:10px;padding:.3em .6em;margin:0 0 .45em;font-size:.44em;line-height:1.3;}
 .pitch>b{font-family:var(--display);color:var(--coral);}
-.pitch span{background:#fff;border-radius:999px;padding:.1em .6em;border:1px solid #f3c9c0;}
+.pitch span{background:#fff;border-radius:999px;padding:.1em .6em;border:1px solid #f2cfae;}
 html.reading .pitch{font-size:14px;}
 html.reading .tl.tl7,html.reading .tl.tl8{grid-template-columns:repeat(3,minmax(0,1fr));}
 
@@ -429,7 +431,7 @@ html.reading .aslides{display:flex;align-items:center;min-height:36px;margin-lef
 .agrid.dragging{cursor:grabbing;user-select:none;}
 .thumb{display:block;cursor:pointer;border-radius:12px;outline:none;}
 .tframe{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(15,27,45,.08),0 8px 20px -14px rgba(15,27,45,.35);transition:box-shadow .15s,transform .15s;}
-@media (hover:hover){.thumb:hover .tframe{transform:translateY(-2px);box-shadow:0 0 0 2px #e8d3a6,0 12px 26px -14px rgba(15,27,45,.4);}}
+@media (hover:hover){.thumb:hover .tframe{transform:translateY(-2px);box-shadow:0 0 0 2px #edbcd2,0 12px 26px -14px rgba(15,27,45,.4);}}
 .thumb.sel .tframe{box-shadow:0 0 0 4px var(--gold),0 12px 26px -14px rgba(15,27,45,.4);}
 .thumb.now .tn::after{content:"current";margin-left:.5em;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.04em;}
 .tcap{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:13px;line-height:1.3;}
@@ -523,7 +525,7 @@ html.reading .src,html.reading .pix-readout,html.reading .kicker,html.reading .c
 .fig img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;}
 .fig figcaption{margin-top:.5em;font-size:.46em;color:var(--muted);text-align:center;line-height:1.35;}
 .code{font-family:var(--mono);font-size:.46em;line-height:1.5;background:var(--navy);color:#e7ecf3;border-radius:12px;padding:.8em 1em;margin:0;white-space:pre;overflow:hidden;}
-.code .c{color:#8b97a8;} .code .k{color:#f3c87a;}
+.code .c{color:#8b97a8;} .code .k{color:#f0a9c7;}
 .card.bad{border-top-color:var(--coral);background:var(--coral-soft);}
 .card.good{border-top-color:var(--teal);background:var(--teal-soft);}
 .card ul{margin:.25em 0 0 1em;} .card li{margin:.18em 0;}
@@ -556,7 +558,7 @@ html.reading .gbar span{font-size:11px;}
       </div>
     </div>
     <figure class="art">
-      <svg class="chap-art" viewBox="0 0 720 640" aria-hidden="true"><rect width="720" height="640" fill="#ffffff"/><rect x="40" y="24" width="640" height="92" rx="18" fill="#fbf1dc" stroke="#855400" stroke-width="3"/><circle cx="100" cy="70" r="26" fill="#855400" stroke="#855400" stroke-width="3"/><text x="100" y="80" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff" font-family="Space Grotesk">1</text><text x="150" y="81" font-size="32" font-weight="700" fill="#0f1b2d" font-family="Space Grotesk">Introduction</text><rect x="40" y="144" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="190" r="26" fill="#ffffff" stroke="#855400" stroke-width="3"/><text x="100" y="200" text-anchor="middle" font-size="28" font-weight="700" fill="#855400" font-family="Space Grotesk">2</text><text x="150" y="201" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Literature Review</text><rect x="40" y="264" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="310" r="26" fill="#ffffff" stroke="#855400" stroke-width="3"/><text x="100" y="320" text-anchor="middle" font-size="28" font-weight="700" fill="#855400" font-family="Space Grotesk">3</text><text x="150" y="321" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Methodology</text><rect x="40" y="384" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="430" r="26" fill="#ffffff" stroke="#855400" stroke-width="3"/><text x="100" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#855400" font-family="Space Grotesk">4</text><text x="150" y="441" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Results &amp; Discussion</text><rect x="40" y="504" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="550" r="26" fill="#ffffff" stroke="#855400" stroke-width="3"/><text x="100" y="560" text-anchor="middle" font-size="28" font-weight="700" fill="#855400" font-family="Space Grotesk">5</text><text x="150" y="561" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Conclusion</text></svg>
+      <svg class="chap-art" viewBox="0 0 720 640" aria-hidden="true"><rect width="720" height="640" fill="#ffffff"/><rect x="40" y="24" width="640" height="92" rx="18" fill="#fbe9f1" stroke="#a31d5d" stroke-width="3"/><circle cx="100" cy="70" r="26" fill="#a31d5d" stroke="#a31d5d" stroke-width="3"/><text x="100" y="80" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff" font-family="Space Grotesk">1</text><text x="150" y="81" font-size="32" font-weight="700" fill="#0f1b2d" font-family="Space Grotesk">Introduction</text><rect x="40" y="144" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="190" r="26" fill="#ffffff" stroke="#a31d5d" stroke-width="3"/><text x="100" y="200" text-anchor="middle" font-size="28" font-weight="700" fill="#a31d5d" font-family="Space Grotesk">2</text><text x="150" y="201" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Literature Review</text><rect x="40" y="264" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="310" r="26" fill="#ffffff" stroke="#a31d5d" stroke-width="3"/><text x="100" y="320" text-anchor="middle" font-size="28" font-weight="700" fill="#a31d5d" font-family="Space Grotesk">3</text><text x="150" y="321" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Methodology</text><rect x="40" y="384" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="430" r="26" fill="#ffffff" stroke="#a31d5d" stroke-width="3"/><text x="100" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#a31d5d" font-family="Space Grotesk">4</text><text x="150" y="441" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Results &amp; Discussion</text><rect x="40" y="504" width="640" height="92" rx="18" fill="#f5f7fa" stroke="#e4e8ee" stroke-width="1.5"/><circle cx="100" cy="550" r="26" fill="#ffffff" stroke="#a31d5d" stroke-width="3"/><text x="100" y="560" text-anchor="middle" font-size="28" font-weight="700" fill="#a31d5d" font-family="Space Grotesk">5</text><text x="150" y="561" font-size="32" font-weight="500" fill="#667085" font-family="Space Grotesk">Conclusion</text></svg>
       <figcaption>The five chapters of your report</figcaption>
     </figure>
   </div>
@@ -619,12 +621,12 @@ html.reading .gbar span{font-size:11px;}
   <p class="kicker">Grade</p>
   <h2 class="claim">100 points, plus 10 extra for good questions</h2>
   <div class="gbar">
-    <div style="flex:30;background:#855400"><b>30</b><span>Chapters</span></div>
-    <div style="flex:20;background:#6d5bd0"><b>20</b><span>Report</span></div>
-    <div style="flex:20;background:#0f766e"><b>20</b><span>Own writing</span></div>
+    <div style="flex:30;background:#a31d5d"><b>30</b><span>Chapters</span></div>
+    <div style="flex:20;background:#566579"><b>20</b><span>Report</span></div>
+    <div style="flex:20;background:#3f7d20"><b>20</b><span>Own writing</span></div>
     <div style="flex:20;background:#0f1b2d"><b>20</b><span>Presentation</span></div>
-    <div style="flex:10;background:#334155"><b>10</b><span>Answers</span></div>
-    <div class="x" style="flex:10;background:#e0533d"><b>+10</b><span>Extra</span></div>
+    <div style="flex:10;background:#77740f"><b>10</b><span>Answers</span></div>
+    <div class="x" style="flex:10;background:#c2570c"><b>+10</b><span>Extra</span></div>
   </div>
   <div class="tscroll"><table>
     <tr><th>Part</th><th class="r">Pts</th><th>Who</th><th>How it is scored</th></tr>
@@ -643,9 +645,9 @@ html.reading .gbar span{font-size:11px;}
   <p class="kicker">Grade</p>
   <h2 class="claim">Every criterion uses the same four levels</h2>
   <ul class="levels">
-    <li style="--c:#0f766e"><b>3</b><span><b>Exceeds expectations</b> — complete, correct, and something done better than required</span></li>
-    <li style="--c:#855400"><b>2</b><span><b>Meets expectations</b> — complete and correct, small flaws</span></li>
-    <li style="--c:#e0533d"><b>1</b><span><b>Below expectations</b> — incomplete, or a serious mistake</span></li>
+    <li style="--c:#3f7d20"><b>3</b><span><b>Exceeds expectations</b> — complete, correct, and something done better than required</span></li>
+    <li style="--c:#77740f"><b>2</b><span><b>Meets expectations</b> — complete and correct, small flaws</span></li>
+    <li style="--c:#c2570c"><b>1</b><span><b>Below expectations</b> — incomplete, or a serious mistake</span></li>
     <li style="--c:#667085"><b>0</b><span><b>Missing</b> — not there, or not usable</span></li>
   </ul>
   <p class="takeaway"><span>A criterion worth 6 points = level × 2. The full rubric for every part is on Teams.</span></p>
@@ -832,11 +834,11 @@ html.reading .gbar span{font-size:11px;}
   <h2 class="claim">Plan backwards from the dates — start the baseline early</h2>
   <div class="tscroll"><table class="tight">
     <tr><th>Task</th><th>Dec</th><th>early Jan</th><th>late Jan</th><th>early Feb</th><th>late Feb</th><th>Mar</th></tr>
-    <tr><td>Topic, dataset, Chapter 1</td><td style="background:#fbf1dc"></td><td style="background:#fbf1dc">5 Jan</td><td></td><td></td><td></td><td></td></tr>
-    <tr><td>Read papers, Chapter 2</td><td></td><td style="background:#fbf1dc"></td><td style="background:#fbf1dc">19 Jan</td><td></td><td></td><td></td></tr>
-    <tr><td>Data preparation, baseline, Chapter 3</td><td></td><td></td><td style="background:#fbf1dc"></td><td style="background:#fbf1dc">9 Feb</td><td></td><td></td></tr>
-    <tr><td>Experiments, Chapter 4</td><td></td><td></td><td></td><td style="background:#f3c87a"></td><td style="background:#f3c87a"></td><td style="background:#f3c87a">2 Mar</td></tr>
-    <tr><td>Chapter 5, abstract, final report</td><td></td><td></td><td></td><td></td><td style="background:#fbf1dc"></td><td style="background:#fbf1dc">23 Mar</td></tr>
+    <tr><td>Topic, dataset, Chapter 1</td><td style="background:#fbe9f1"></td><td style="background:#fbe9f1">5 Jan</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Read papers, Chapter 2</td><td></td><td style="background:#fbe9f1"></td><td style="background:#fbe9f1">19 Jan</td><td></td><td></td><td></td></tr>
+    <tr><td>Data preparation, baseline, Chapter 3</td><td></td><td></td><td style="background:#fbe9f1"></td><td style="background:#fbe9f1">9 Feb</td><td></td><td></td></tr>
+    <tr><td>Experiments, Chapter 4</td><td></td><td></td><td></td><td style="background:#f0a9c7"></td><td style="background:#f0a9c7"></td><td style="background:#f0a9c7">2 Mar</td></tr>
+    <tr><td>Chapter 5, abstract, final report</td><td></td><td></td><td></td><td></td><td style="background:#fbe9f1"></td><td style="background:#fbe9f1">23 Mar</td></tr>
   </table></div>
   <p class="takeaway"><span>Experiments always take longer than planned. The template has a Gantt chart ready to edit.</span></p>
 </section>

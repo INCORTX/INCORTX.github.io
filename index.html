@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>INCORTX Classes</title>
-<meta name="description" content="Slides, labs and project briefs for Signal Processing, Computer Vision and Data Analytics.">
+<meta name="description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics and Advanced Project.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://classes.incortx.com/">
 <meta property="og:site_name" content="INCORTX Classes">
 <meta property="og:title" content="INCORTX Classes · Time. Light. Entropy.">
-<meta property="og:description" content="Slides, labs and project briefs for Signal Processing, Computer Vision and Data Analytics.">
+<meta property="og:description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics and Advanced Project.">
 <meta property="og:image" content="https://classes.incortx.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@ img, svg { max-width: 100%; }
 :root {
   --bg: #050608; --surface: #0D0F13; --soft: #15181E; --line: #23272F;
   --fg: #ECEDF0; --muted: #9EA3AD;
-  --time: #A78BFA; --light: #F2C46D; --entropy: #7AA7FF;
+  --time: #A78BFA; --light: #F2C46D; --entropy: #7AA7FF; --research: #F08BB5;
   --in: #A5B4FC; --cor: #2DD4BF; --tx: #FCD34D;
   --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -40,12 +40,12 @@ img, svg { max-width: 100%; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --bg: #FFFFFF; --surface: #FCFCFD; --soft: #F4F5F7; --line: #DDE1E7;
   --fg: #0B0D12; --muted: #4B505A; --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -16px rgba(16, 24, 40, 0.22);
-  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3;
+  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D;
   --in: #4F46E5; --cor: #0A666F; --tx: #855400; color-scheme: light; } }
 :root[data-theme="light"] {
   --bg: #FFFFFF; --surface: #FCFCFD; --soft: #F4F5F7; --line: #DDE1E7;
   --fg: #0B0D12; --muted: #4B505A; --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -16px rgba(16, 24, 40, 0.22);
-  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3;
+  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D;
   --in: #4F46E5; --cor: #0A666F; --tx: #855400; color-scheme: light; }
 
 * { box-sizing: border-box; }
@@ -97,6 +97,9 @@ main .wrap { display: flex; flex-direction: column; gap: 56px; padding-block: 24
 .card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
 .card h2 a:focus-visible { outline: none; }
 .card:has(h2 a:focus-visible) { outline: 2px solid var(--c); outline-offset: 3px; }
+/* Wide card: a course outside the Time / Light / Entropy trio, on its own row */
+.card.wide { grid-column: 1 / -1; flex-direction: row; }
+.card.wide .motif { flex: 0 0 calc((100% - 40px) / 3); height: auto; min-height: 132px; border-bottom: 0; border-right: 1px solid var(--line); }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .card-foot { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 .enter { font-weight: 700; font-size: 15px; color: var(--c); }
@@ -258,6 +261,8 @@ footer a { color: var(--entropy); text-decoration: none; }
   .hero h1 { font-size: clamp(48px, 14vw, 76px); margin-bottom: 14px; }
   .hero h1 span { display: inline; margin-right: 0.18em; }
   .courses { grid-template-columns: minmax(0, 1fr); }
+  .card.wide { flex-direction: column; }
+  .card.wide .motif { flex: none; height: 132px; border-right: 0; border-bottom: 1px solid var(--line); }
 }
 </style>
 </head>
@@ -339,6 +344,18 @@ footer a { color: var(--entropy); text-decoration: none; }
           <div class="card-foot">
             <span class="enter" aria-hidden="true">Enter course <i>→</i></span>
             <span class="sub"><a href="DataAnalytics/project/index.html">Project</a><a href="DataAnalytics/rules/index.html">Rules</a></span>
+          </div>
+        </div>
+      </article>
+      <article class="card wide" style="--c: var(--research)">
+        <div class="motif" data-motif="research" aria-hidden="true"></div>
+        <div class="card-body">
+          <span class="kicker">Research</span>
+          <h2><a href="AdvancedProject/session-01/slides.html">Advanced Project</a></h2>
+          <p>From an interest to a five-chapter research report: a topic, related work, a method, results you can defend, written in LaTeX.</p>
+          <div class="card-foot">
+            <span class="enter" aria-hidden="true">Open session 1 <i>→</i></span>
+            <span class="sub"><a href="AdvancedProject/session-02/slides.html">Session 2</a><a href="AdvancedProject/session-03/slides.html">Session 3</a><a href="AdvancedProject/session-04/slides.html">Session 4</a></span>
           </div>
         </div>
       </article>
@@ -458,6 +475,8 @@ footer a { color: var(--entropy); text-decoration: none; }
       <path class="ray" d="M40,30 L160,66 L272,102" fill="none" stroke="currentColor" stroke-width="1.5"/>
       <path class="ray" d="M40,96 L160,66 L272,36" fill="none" stroke="currentColor" stroke-width="1.5"/>
       <path class="ray" d="M40,63 L272,69" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".6"/>`,
+    // Research: five chapters, one line of argument running through them
+    research: () => `<path class="ray" d="M0,66 H320" stroke="currentColor" stroke-width="1.5"/>` + [0, 1, 2, 3, 4].map((i) => `<rect x="${25 + i * 56}" y="${46 - i * 4}" width="46" height="${40 + i * 8}" rx="6" fill="var(--soft)" stroke="currentColor" stroke-width="2.5"/><path d="M${35 + i * 56},60 h26 M${35 + i * 56},69 h${i % 2 ? 16 : 26} M${35 + i * 56},78 h${i % 2 ? 26 : 16}" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>`).join(''),
     // Entropy: 54 dots, clustered at rest; while hovered they alternate between scattered and clustered
     entropy: () => {
       const C = [[78, 48], [196, 86], [258, 38]];
@@ -467,7 +486,7 @@ footer a { color: var(--entropy); text-decoration: none; }
     }
   };
   document.querySelectorAll('.motif').forEach((m) => {
-    m.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice">${motifs[m.dataset.motif]()}</svg>`;
+    m.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid ${m.dataset.motif === 'research' ? 'meet' : 'slice'}">${motifs[m.dataset.motif]()}</svg>`;
   });
   const em = document.querySelector('[data-motif="entropy"]');
   if (em) {
