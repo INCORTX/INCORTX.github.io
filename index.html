@@ -239,22 +239,31 @@ footer a { color: var(--entropy); text-decoration: none; }
 :root[data-theme="light"] .theme-cycle .i-auto, :root[data-theme="dark"] .theme-cycle .i-auto { display: none; }
 :root[data-theme="light"] .theme-cycle .i-light, :root[data-theme="dark"] .theme-cycle .i-dark { display: block; }
 @media (prefers-reduced-motion: reduce) { .spell span.flip { animation: none; } }
-/* QR code for this page: a header button shows/hides a card under the header. The code stays dark on
-   white in both themes, which every phone camera reads. */
+/* QR code for this page (same as MASTICA): the header button opens it large in the middle of the page, so a phone
+   across the room can scan it. The code stays dark on white in both themes. */
 .hdr-btn { all: unset; box-sizing: border-box; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 99px; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
 .hdr-btn:hover, .hdr-btn[aria-expanded="true"] { color: var(--fg); background: var(--soft); }
 .hdr-btn:focus-visible { outline: 2px solid var(--accent); }
 .hdr-btn svg { width: 19px; height: 19px; }
 .hdr-end { gap: 6px; } .spell { margin-right: 8px; }
-.qr-pop { position: fixed; z-index: 60; top: 76px; right: max(16px, calc((100vw - 1180px) / 2)); width: 252px; box-sizing: border-box; padding: 18px 18px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .35); text-align: center; }
-.qr-pop .qr-code { display: block; width: 100%; height: auto; border-radius: 10px; }
-.qr-url { margin: 12px 0 2px; font: 500 14px/1.3 var(--mono); color: var(--fg); }
+.qr-scrim { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .5); }
+.qr-pop { position: relative; box-sizing: border-box; width: min(578px, 100%, calc(100vh - 164px)); min-width: min(320px, 100%); padding: 28px 28px 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); text-align: center; outline: none; }
+.qr-x { all: unset; position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 99px; color: var(--muted); font-size: 16px; cursor: pointer; }
+.qr-x:hover { background: var(--soft); color: var(--fg); }
+.qr-pop .qr-code { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 10px; }
+.qr-url { margin: 16px 0 4px; font: 600 18px/1.3 var(--mono); color: var(--fg); }
 .qr-note { margin: 0; font-size: 13px; color: var(--muted); }
+.qr-dl { position: relative; }
 .qr-save { all: unset; box-sizing: border-box; margin-top: 12px; width: 100%; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--fg); cursor: pointer; transition: background .2s; }
 .qr-save:hover { background: var(--soft); }
-.qr-save:focus-visible { outline: 2px solid var(--accent); }
 .qr-save svg { width: 17px; height: 17px; }
-@media (max-width: 560px) { .qr-pop { left: 50%; right: auto; transform: translateX(-50%); top: 120px; } }
+/* file types: a floating panel above the button, so the dialog does not grow */
+.qr-menu { position: absolute; left: 0; right: 0; bottom: calc(100% - 6px); z-index: 2; display: flex; flex-direction: column; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.qr-mi { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 8px; color: var(--fg); cursor: pointer; }
+.qr-mi:hover, .qr-mi:focus-visible { background: var(--soft); }
+.qr-mi b { font-size: 14px; } .qr-mi small { font-size: 12px; line-height: 1.35; color: var(--muted); }
+.qr-x:focus-visible, .qr-save:focus-visible, .qr-mi:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 560px) { .qr-pop { padding: 22px 16px 16px; } }
 
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -279,11 +288,21 @@ footer a { color: var(--entropy); text-decoration: none; }
     <div class="hdr-end"><span class="spell" aria-hidden="true"><span>I</span></span><button type="button" class="hdr-btn qr-toggle" data-qr-toggle aria-expanded="false" aria-controls="qr-pop" aria-label="Show QR code for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M17 20.5h3.5V18M14.5 20.5v-2.5" stroke-linecap="round"/></svg></button><button type="button" class="theme-cycle" data-theme-cycle aria-label="Change theme"><svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
   </div>
 </header>
-<div class="qr-pop" id="qr-pop" role="dialog" aria-label="QR code for this page" hidden>
+<div class="qr-scrim" data-qr-scrim hidden>
+<div class="qr-pop" id="qr-pop" role="dialog" aria-modal="true" aria-label="QR code for this page" tabindex="-1">
+  <button type="button" class="qr-x" data-qr-close aria-label="Close">✕</button>
   <svg class="qr-code" viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for classes.incortx.com"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM10 0h1v1h-1zM13 0h3v1h-3zM17 0h2v1h-2zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM15 2h3v1h-3zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM16 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h4v1h-4zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM1 8h2v1h-2zM6 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM22 8h2v1h-2zM25 8h1v1h-1zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h4v1h-4zM13 9h3v1h-3zM19 9h5v1h-5zM25 9h4v1h-4zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM10 10h3v1h-3zM15 10h2v1h-2zM18 10h2v1h-2zM21 10h1v1h-1zM23 10h3v1h-3zM28 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM18 11h3v1h-3zM22 11h2v1h-2zM25 11h1v1h-1zM1 12h4v1h-4zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h5v1h-5zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h3v1h-3zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h2v1h-2zM5 14h4v1h-4zM11 14h3v1h-3zM17 14h3v1h-3zM21 14h1v1h-1zM25 14h2v1h-2zM28 14h1v1h-1zM1 15h4v1h-4zM9 15h3v1h-3zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM1 16h2v1h-2zM5 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h8v1h-8zM27 16h1v1h-1zM4 17h1v1h-1zM9 17h2v1h-2zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h2v1h-2zM22 17h2v1h-2zM28 17h1v1h-1zM0 18h2v1h-2zM6 18h2v1h-2zM9 18h2v1h-2zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h2v1h-2zM23 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h3v1h-3zM18 19h2v1h-2zM21 19h2v1h-2zM25 19h1v1h-1zM0 20h2v1h-2zM3 20h2v1h-2zM6 20h3v1h-3zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM19 20h7v1h-7zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h4v1h-4zM17 21h1v1h-1zM20 21h1v1h-1zM24 21h2v1h-2zM28 21h1v1h-1zM0 22h7v1h-7zM9 22h2v1h-2zM12 22h1v1h-1zM15 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h3v1h-3zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM24 23h2v1h-2zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM19 24h6v1h-6zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM23 25h5v1h-5zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h3v1h-3zM12 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM13 27h1v1h-1zM18 27h1v1h-1zM20 27h3v1h-3zM25 27h1v1h-1zM0 28h7v1h-7zM11 28h2v1h-2zM14 28h2v1h-2zM20 28h2v1h-2zM23 28h2v1h-2zM28 28h1v1h-1z" fill="#0B0D12"/></svg>
   <p class="qr-url">classes.incortx.com</p>
   <p class="qr-note">Scan to open this page</p>
-  <button type="button" class="qr-save" data-qr-save><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Save as SVG</button>
+  <div class="qr-dl">
+    <button type="button" class="qr-save" data-qr-save aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Save QR code</button>
+    <div class="qr-menu" role="menu" aria-label="Save QR code" hidden>
+      <button type="button" role="menuitem" class="qr-mi" data-qr-kind="png"><b>PNG image</b><small>For photos, chats and documents; sharp up to about an A4 page.</small></button>
+      <button type="button" role="menuitem" class="qr-mi" data-qr-kind="pdf"><b>PDF</b><small>Vector, sharp at any size: for printing and posters.</small></button>
+      <button type="button" role="menuitem" class="qr-mi" data-qr-kind="svg"><b>SVG</b><small>Vector, for design and editing software.</small></button>
+    </div>
+  </div>
+</div>
 </div>
 
 <section class="hero">
@@ -315,11 +334,11 @@ footer a { color: var(--entropy); text-decoration: none; }
         <div class="motif" data-motif="time" aria-hidden="true"></div>
         <div class="card-body">
           <span class="kicker">Time</span>
-          <h2><a href="SignalProcessing/index.html">Signal Processing</a></h2>
+          <h2><a href="SignalProcessing/index.html" target="_blank" rel="noopener">Signal Processing</a></h2>
           <p>From sampling and convolution to the DFT, spectrograms and digital filters, every idea run on real signals and sounds.</p>
           <div class="card-foot">
             <span class="enter" aria-hidden="true">Enter course <i>→</i></span>
-            <span class="sub"><a href="SignalProcessing/project/index.html">Project</a><a href="SignalProcessing/practice/index.html">Practice</a></span>
+            <span class="sub"><a href="SignalProcessing/project/index.html" target="_blank" rel="noopener">Project</a><a href="SignalProcessing/practice/index.html" target="_blank" rel="noopener">Practice</a></span>
           </div>
         </div>
       </article>
@@ -327,11 +346,11 @@ footer a { color: var(--entropy); text-decoration: none; }
         <div class="motif" data-motif="light" aria-hidden="true"></div>
         <div class="card-body">
           <span class="kicker">Light</span>
-          <h2><a href="ComputerVision/index.html">Computer Vision</a></h2>
+          <h2><a href="ComputerVision/index.html" target="_blank" rel="noopener">Computer Vision</a></h2>
           <p>From image formation and filtering to features, geometry, CNNs, detection and segmentation, on real images and video.</p>
           <div class="card-foot">
             <span class="enter" aria-hidden="true">Enter course <i>→</i></span>
-            <span class="sub"><a href="ComputerVision/project/index.html">Project</a><a href="ComputerVision/practice/index.html">Practice</a></span>
+            <span class="sub"><a href="ComputerVision/project/index.html" target="_blank" rel="noopener">Project</a><a href="ComputerVision/practice/index.html" target="_blank" rel="noopener">Practice</a></span>
           </div>
         </div>
       </article>
@@ -339,11 +358,11 @@ footer a { color: var(--entropy); text-decoration: none; }
         <div class="motif" data-motif="entropy" aria-hidden="true"></div>
         <div class="card-body">
           <span class="kicker">Entropy</span>
-          <h2><a href="DataAnalytics/index.html">Data Analytics</a></h2>
+          <h2><a href="DataAnalytics/index.html" target="_blank" rel="noopener">Data Analytics</a></h2>
           <p>Turning raw data into decisions you can defend: cleaning, supervised and unsupervised learning, generative models, and honest results.</p>
           <div class="card-foot">
             <span class="enter" aria-hidden="true">Enter course <i>→</i></span>
-            <span class="sub"><a href="DataAnalytics/project/index.html">Project</a><a href="DataAnalytics/rules/index.html">Rules</a></span>
+            <span class="sub"><a href="DataAnalytics/project/index.html" target="_blank" rel="noopener">Project</a><a href="DataAnalytics/rules/index.html" target="_blank" rel="noopener">Rules</a></span>
           </div>
         </div>
       </article>
@@ -351,11 +370,11 @@ footer a { color: var(--entropy); text-decoration: none; }
         <div class="motif" data-motif="research" aria-hidden="true"></div>
         <div class="card-body">
           <span class="kicker">Research</span>
-          <h2><a href="AdvancedProject/session-01/slides.html">Advanced Project</a></h2>
+          <h2><a href="AdvancedProject/session-01/slides.html" target="_blank" rel="noopener">Advanced Project</a></h2>
           <p>From an interest to a five-chapter research report: a topic, related work, a method, results you can defend, written in LaTeX.</p>
           <div class="card-foot">
             <span class="enter" aria-hidden="true">Open session 1 <i>→</i></span>
-            <span class="sub"><a href="AdvancedProject/session-02/slides.html">Session 2</a><a href="AdvancedProject/session-03/slides.html">Session 3</a><a href="AdvancedProject/session-04/slides.html">Session 4</a></span>
+            <span class="sub"><a href="AdvancedProject/session-02/slides.html" target="_blank" rel="noopener">Session 2</a><a href="AdvancedProject/session-03/slides.html" target="_blank" rel="noopener">Session 3</a><a href="AdvancedProject/session-04/slides.html" target="_blank" rel="noopener">Session 4</a></span>
           </div>
         </div>
       </article>
@@ -386,7 +405,7 @@ footer a { color: var(--entropy); text-decoration: none; }
         </div>
         <div class="talk-body">
           <p class="talk-meta"><b>Advanced Machine Learning Series</b> · 20-minute talk</p>
-          <h3><a href="Talks/data-first-data-science/index.html">Data-First Data Science</a></h3>
+          <h3><a href="Talks/data-first-data-science/index.html" target="_blank" rel="noopener">Data-First Data Science</a></h3>
           <p class="subtitle">Foundations and strategic preparation</p>
           <p class="desc">Why the decisions made about the data, before a single model is trained, are the ones that decide the result.</p>
           <ol class="phases" aria-label="The three phases in the talk">
@@ -863,28 +882,85 @@ footer a { color: var(--entropy); text-decoration: none; }
   });
   label(root.getAttribute('data-theme') || 'auto');
 })();
-// QR button: show/hide the code for this page; Esc or a click elsewhere hides it
+// QR button: the code for this page in a dialog, and Save as PNG / PDF / SVG (ported from MASTICA)
 (() => {
-  const btn = document.querySelector('[data-qr-toggle]'), pop = document.getElementById('qr-pop');
-  if (!btn || !pop) return;
+  const btn = document.querySelector('[data-qr-toggle]'), scrim = document.querySelector('[data-qr-scrim]');
+  if (!btn || !scrim) return;
+  const pop = scrim.querySelector('.qr-pop'), save = pop.querySelector('[data-qr-save]'), menu = pop.querySelector('.qr-menu');
+  const setMenu = (open) => { menu.hidden = !open; save.setAttribute('aria-expanded', String(open)); };
   const set = (open) => {
-    if (open) pop.style.top = Math.max(8, document.querySelector('header').getBoundingClientRect().bottom + 8) + 'px';   // just under the header, sticky or scrolled
-    pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    scrim.hidden = !open; setMenu(false);
+    btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', (open ? 'Hide' : 'Show') + ' QR code for this page');
+    (open ? pop : btn).focus({ preventScroll: true });
   };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); set(pop.hidden); });
-  // the same vector as on screen, as a standalone file (100 x 100 mm, white quiet zone included)
-  pop.querySelector('[data-qr-save]').addEventListener('click', () => {
-    const svg = pop.querySelector('.qr-code').cloneNode(true);
-    svg.removeAttribute('class'); svg.setAttribute('width', '100mm'); svg.setAttribute('height', '100mm');
-    const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+  btn.addEventListener('click', () => set(scrim.hidden));
+  pop.querySelector('[data-qr-close]').addEventListener('click', () => set(false));
+  scrim.addEventListener('click', (e) => { if (e.target === scrim) set(false); else if (!e.target.closest('.qr-dl')) setMenu(false); });
+  save.addEventListener('click', () => setMenu(menu.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (scrim.hidden) return;
+    if (e.key === 'Escape') { if (!menu.hidden) { setMenu(false); save.focus(); } else set(false); }
+    if (e.key === 'Tab') {   // keep focus inside the dialog
+      const els = [...pop.querySelectorAll('button')].filter((b) => b.offsetParent), first = els[0], last = els[els.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === pop)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ---- files: the code, the site name and its address; units are QR modules
+  const NAME = 'INCORTX Classes', ADDR = 'classes.incortx.com', SIZE = 29, Q = 4, W = SIZE + 2 * Q, H = W + 10, NAME_Y = SIZE + 5.6, ADDR_Y = SIZE + 9.2;
+  const path = pop.querySelector('.qr-code path').getAttribute('d');
+  const runs = [...path.matchAll(/M(\d+) (\d+)h(\d+)v1/g)].map((m) => [+m[1], +m[2], +m[3]]);
+  const makeSvg = () => {
+    const text = (s, y, size, weight, fill) => `<text x="${SIZE / 2}" y="${y}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${s}</text>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-Q} ${-Q} ${W} ${H}" width="100mm" height="${(100 * H / W).toFixed(2)}mm" shape-rendering="crispEdges"><rect x="${-Q}" y="${-Q}" width="${W}" height="${H}" fill="#fff"/><path d="${path}" fill="#0B0D12"/>${text(NAME, NAME_Y, 3, 700, '#0B0D12')}${text(ADDR, ADDR_Y, 2.2, 400, '#4B5563')}</svg>\n`;
+  };
+  const makePng = () => new Promise((res) => {
+    const k = 54, c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = W * k; c.height = H * k;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#0B0D12'; runs.forEach(([a, b, w]) => x.fillRect((a + Q) * k, (b + Q) * k, w * k, k));
+    x.textAlign = 'center';
+    x.font = `700 ${3 * k}px Helvetica, Arial, sans-serif`; x.fillText(NAME, c.width / 2, (NAME_Y + Q) * k);
+    x.fillStyle = '#4B5563'; x.font = `400 ${2.2 * k}px Helvetica, Arial, sans-serif`; x.fillText(ADDR, c.width / 2, (ADDR_Y + Q) * k);
+    c.toBlob(res, 'image/png');
+  });
+  const makePdf = () => {   // one page, 100 mm wide, PDF's built-in Helvetica (nothing embedded); all ASCII, so string offsets are byte offsets
+    const PW = 100 / 25.4 * 72, K = PW / W, PH = H * K, f = (v) => String(Math.round(v * 1000) / 1000);
+    // Helvetica advance widths (1/1000 em) of the characters used, for centring; others are 556
+    const HB = { I: 278, N: 722, C: 722, O: 778, R: 722, T: 611, X: 667, ' ': 278, l: 278 }, HR = { c: 500, l: 222, s: 500, '.': 278, i: 222, r: 333, t: 278, x: 500, m: 833 };
+    const text = (s, font, widths, size, y, rgb) => { const w = [...s].reduce((a, ch) => a + (widths[ch] ?? 556), 0) / 1000 * size; return `BT /${font} ${f(size * K)} Tf ${rgb} rg ${f((W - w) / 2 * K)} ${f(PH - (y + Q) * K)} Td (${s}) Tj ET`; };
+    const ops = ['1 1 1 rg', `0 0 ${f(PW)} ${f(PH)} re f`, '0.043 0.051 0.071 rg'];
+    runs.forEach(([a, b, w]) => ops.push(`${f((a + Q) * K)} ${f(PH - (b + Q + 1.02) * K)} ${f((w + 0.02) * K)} ${f(1.02 * K)} re f`));
+    ops.push(text(NAME, 'F1', HB, 3, NAME_Y, '0.043 0.051 0.071'), text(ADDR, 'F2', HR, 2.2, ADDR_Y, '0.294 0.333 0.388'));
+    const body = ops.join('\n');
+    const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,
+      `<< /Length ${body.length} >>\nstream\n${body}\nendstream`,
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'];
+    let out = '%PDF-1.4\n'; const off = [];
+    objs.forEach((o, n) => { off.push(out.length); out += `${n + 1} 0 obj\n${o}\nendobj\n`; });
+    const xref = out.length;
+    out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('');
+    return out + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  };
+  menu.addEventListener('click', async (e) => {
+    const kind = e.target.closest('[data-qr-kind]')?.dataset.qrKind; if (!kind) return;
+    setMenu(false); save.focus();
+    const name = `incortx-classes-qr.${kind}`;
+    const file = kind === 'png' ? new File([await makePng()], name, { type: 'image/png' })
+      : kind === 'pdf' ? new File([makePdf()], name, { type: 'application/pdf' })
+      : new File([makeSvg()], name, { type: 'image/svg+xml' });
+    // phones and tablets: the share sheet (Save Image, Files, AirDrop); elsewhere a download
+    try {
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: NAME }); return; }
+    } catch (err) { if (err.name === 'AbortError') return; }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'incortx-classes-qr.svg';
-    pop.appendChild(a); a.click(); a.remove();   // inside the card, so its click does not count as a click elsewhere
+    a.href = URL.createObjectURL(file); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
-  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
 })();
 </script>
 <script>
