@@ -14,3 +14,7 @@
 	path = AdvancedProject
 	url = https://github.com/INCORTX/course-advanced-project.git
 	branch = master
+[submodule "special-project-latex"]
+	path = special-project-latex
+	url = https://github.com/INCORTX/special-project-latex.git
+	branch = main
