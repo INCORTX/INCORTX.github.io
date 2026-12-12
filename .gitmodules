@@ -1,0 +1,16 @@
+[submodule "ComputerVision"]
+	path = ComputerVision
+	url = https://github.com/INCORTX/course-computer-vision.git
+	branch = master
+[submodule "SignalProcessing"]
+	path = SignalProcessing
+	url = https://github.com/INCORTX/course-signal-processing.git
+	branch = master
+[submodule "DataAnalytics"]
+	path = DataAnalytics
+	url = https://github.com/INCORTX/course-data-analytics.git
+	branch = master
+[submodule "AdvancedProject"]
+	path = AdvancedProject
+	url = https://github.com/INCORTX/course-advanced-project.git
+	branch = master

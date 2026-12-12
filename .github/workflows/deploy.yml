@@ -1,34 +1,24 @@
 name: Deploy to GitHub Pages
 
-# One site, built from two branches:
-#   master   → https://classes.incortx.com/        (what students use)
-#   cv-next  → https://classes.incortx.com/dev/    (next term, instructor-only
-#                                                    via Cloudflare Access)
+# One site, built from this repository and its course submodules:
+#   master (+ the course commits it pins) → https://classes.incortx.com/
+#   course-computer-vision @ cv-next      → https://classes.incortx.com/dev/ComputerVision/
+#                                             (next term, instructor-only via Cloudflare Access)
 #
-# 2026-09-29: the github-pages environment only lets master deploy, and it stays
-# that way. A push to cv-next deploys nothing itself — it asks master's copy of
-# this workflow to rebuild the site. The deploy steps therefore always come from
-# master, so editing this file on cv-next cannot change what goes live.
+# 2026-12-12: every course folder is its own public repo, mounted here as a submodule
+# (INCORTX/course-computer-vision, course-signal-processing, course-data-analytics, course-advanced-project).
+# A push to a course repo deploys nothing: bump its pointer here and push, which runs this workflow.
+# The CV preview branch now lives in the CV repo, which cannot start this workflow without a token,
+# so after pushing cv-next run:  gh workflow run deploy.yml -R INCORTX/INCORTX.github.io
 on:
   push:
-    branches: [master, cv-next]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  dev-trigger:
-    if: github.ref == 'refs/heads/cv-next'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Ask master to rebuild the site with the new cv-next
-        run: gh workflow run deploy.yml --ref master --repo "$GITHUB_REPOSITORY"
-        env:
-          GH_TOKEN: ${{ github.token }}
-
   deploy:
     if: github.ref == 'refs/heads/master'
     concurrency:
@@ -44,33 +34,37 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      DEV_REPO: INCORTX/course-computer-vision
+      DEV_PATH: ComputerVision
       DEV_BRANCH: cv-next
     steps:
-      # 2026-09-08: nothing here is a submodule any more, so the checkout needs
-      # no token beyond the one GitHub hands the job. The GH_PAT secret (a
-      # classic PAT with full repo scope, sitting in a public repository) has
-      # been deleted along with this step.
+      # The course submodules are public, so the checkout needs no token beyond the one GitHub hands the job
+      # (the GH_PAT secret of the old private submodules was deleted on 2026-09-08 and stays deleted).
       - name: Checkout
         uses: actions/checkout@v4
         with:
           path: site
+          submodules: true
 
-      # git archive, not a second checkout: /dev/ gets the files and no .git.
-      # No dev branch → the site is master alone, exactly as before.
-      - name: Add the dev branch under /dev
+      # /dev/ = the whole site again, with ComputerVision/ taken from the CV repo's preview branch (files only,
+      # git archive). No preview branch → the site is master alone.
+      - name: Add the CV preview branch under /dev
         run: |
-          if ! git -C site ls-remote --exit-code --heads origin "$DEV_BRANCH" >/dev/null; then
-            echo "no $DEV_BRANCH branch — /dev/ not published"
+          url="https://github.com/$DEV_REPO.git"
+          if ! git ls-remote --exit-code --heads "$url" "$DEV_BRANCH" >/dev/null; then
+            echo "no $DEV_BRANCH branch in $DEV_REPO — /dev/ not published"
             exit 0
           fi
           if [ -e site/dev ]; then
             echo "::error::master has its own dev/ — it would collide with the $DEV_BRANCH preview"
             exit 1
           fi
-          git -C site fetch --depth=1 origin "$DEV_BRANCH"
+          git clone -q --depth=1 -b "$DEV_BRANCH" "$url" "$RUNNER_TEMP/next"
           mkdir site/dev
-          git -C site archive FETCH_HEAD | tar -x -C site/dev
-          echo "/dev/ = $DEV_BRANCH @ $(git -C site rev-parse --short FETCH_HEAD)"
+          tar -C site --exclude=.git --exclude=./.github -cf - . | tar -x -C site/dev
+          rm -rf "site/dev/$DEV_PATH" && mkdir "site/dev/$DEV_PATH"
+          git -C "$RUNNER_TEMP/next" archive HEAD | tar -x -C "site/dev/$DEV_PATH"
+          echo "/dev/$DEV_PATH/ = $DEV_REPO $DEV_BRANCH @ $(git -C "$RUNNER_TEMP/next" rev-parse --short HEAD)"
 
       # 2026-10-12: a deck whose PDF menu carries data-pdf-files gets its two PDFs (16:9 slides, A4 handout)
       # printed here by Chrome, so every device downloads the same pages — phone browsers print a web page at
@@ -102,7 +96,7 @@ jobs:
       - name: Refuse to publish instructor-only files
         working-directory: site
         run: |
-          bad=$(find . -path ./.git -prune -o -type f -print | grep -iE '(^|/)[^/]*(exercise_key|exercises|solutions?|answers?|_key|เฉลย)[^/]*\.(html|ipynb|md|pdf|docx|py)$' || true)
+          bad=$(find . -name .git -prune -o -type f -print | grep -iE '(^|/)[^/]*(exercise_key|exercises|solutions?|answers?|_key|เฉลย)[^/]*\.(html|ipynb|md|pdf|docx|py)$' || true)
           tok=$(grep -rlE --exclude-dir=.git 'gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}' . || true)
           if [ -n "$bad$tok" ]; then
             echo "::error::refusing to deploy — instructor-only or secret-looking content:"
