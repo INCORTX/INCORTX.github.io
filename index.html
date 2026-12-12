@@ -127,6 +127,10 @@ main .wrap { display: flex; flex-direction: column; gap: 56px; padding-block: 24
 .talk-visual { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px; background: var(--soft); border-right: 1px solid var(--line); color: var(--c); }
 .talk-visual > img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45); transition: transform .5s cubic-bezier(0.2, 0.85, 0.25, 1); }
 .talk:hover .talk-visual > img, .talk:focus-within .talk-visual > img { transform: scale(1.025); }
+/* resource visual: the template's main.tex, one chapter per line */
+.tex { margin: 0; font: 13px/1.75 var(--mono); color: var(--muted); white-space: pre; overflow: hidden; }
+.tex b { font-weight: 500; color: var(--c); }
+.tex i { font-style: normal; color: var(--fg); }
 /* talk visual: iceberg (80 / 20 from slide 8) + the golden rule (slide 19) */
 .berg { display: block; width: 100%; height: auto; }
 .berg .surface { fill: none; stroke: currentColor; stroke-opacity: 0.7; stroke-width: 1.5; }
@@ -281,6 +285,7 @@ footer a { color: var(--entropy); text-decoration: none; }
     <a class="brand" href="#">INCORTX<span>Classes</span></a>
     <nav aria-label="Main">
       <a href="#courses">Courses</a>
+      <a href="#resources">Resources</a>
       <a href="#talks">Talks</a>
       <a href="#name">Behind the name</a>
       <a href="https://profile.wkneil.com" target="_blank" rel="noopener">Instructor</a>
@@ -376,6 +381,38 @@ footer a { color: var(--entropy); text-decoration: none; }
             <span class="enter" aria-hidden="true">Open session 1 <i>→</i></span>
             <span class="sub"><a href="AdvancedProject/session-02/slides.html" target="_blank" rel="noopener">Session 2</a><a href="AdvancedProject/session-03/slides.html" target="_blank" rel="noopener">Session 3</a><a href="AdvancedProject/session-04/slides.html" target="_blank" rel="noopener">Session 4</a></span>
           </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="resources" class="talks" aria-labelledby="resources-h">
+      <div class="talks-head">
+        <h2 id="resources-h">Resources</h2>
+        <p>Templates and tools that go with the courses.</p>
+      </div>
+      <article class="talk" style="--c: var(--research)">
+        <div class="talk-visual">
+<pre class="tex" aria-hidden="true"><b>\documentclass</b>{<i>specialproject</i>}
+<b>\begin</b>{document}
+<b>\input</b>{chapters/<i>ch1-introduction</i>}
+<b>\input</b>{chapters/<i>ch2-literature-review</i>}
+<b>\input</b>{chapters/<i>ch3-methodology</i>}
+<b>\input</b>{chapters/<i>ch4-results</i>}
+<b>\input</b>{chapters/<i>ch5-conclusion</i>}
+<b>\bibliography</b>{<i>references</i>}
+<b>\end</b>{document}</pre>
+        </div>
+        <div class="talk-body">
+          <p class="talk-meta"><b>Advanced Project</b> · LaTeX template</p>
+          <h3><a href="https://github.com/INCORTX/special-project-latex" target="_blank" rel="noopener">Special Project Report Template</a></h3>
+          <p class="subtitle">Write the report, not the formatting</p>
+          <p class="desc">A ready-to-build pdfLaTeX project for the five-chapter report. Download the ZIP or import it into Overleaf, then write into the chapter files.</p>
+          <ol class="phases" aria-label="What is in the template">
+            <li><span>01</span><div>Report class <small>· title page, members, margins, IEEE references</small></div></li>
+            <li><span>02</span><div>Five chapter files <small>· with the target length of each</small></div></li>
+            <li><span>03</span><div>LaTeX guide (PDF) <small>· equations, figures, tables and citations</small></div></li>
+          </ol>
+          <span class="talk-cta" aria-hidden="true">Open on GitHub <i>→</i></span>
         </div>
       </article>
     </section>
