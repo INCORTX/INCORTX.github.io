@@ -28,7 +28,7 @@ img, svg { max-width: 100%; }
 :root {
   --bg: #050608; --surface: #0D0F13; --soft: #15181E; --line: #23272F;
   --fg: #ECEDF0; --muted: #9EA3AD;
-  --time: #A78BFA; --light: #F2C46D; --entropy: #7AA7FF; --research: #F08BB5;
+  --time: #A78BFA; --light: #F2C46D; --entropy: #7AA7FF; --research: #F08BB5; --seminar: #7FD08F;
   --in: #A5B4FC; --cor: #2DD4BF; --tx: #FCD34D;
   --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -40,12 +40,12 @@ img, svg { max-width: 100%; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --bg: #FFFFFF; --surface: #FCFCFD; --soft: #F4F5F7; --line: #DDE1E7;
   --fg: #0B0D12; --muted: #4B505A; --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -16px rgba(16, 24, 40, 0.22);
-  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D;
+  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D; --seminar: #24743A;
   --in: #4F46E5; --cor: #0A666F; --tx: #855400; color-scheme: light; } }
 :root[data-theme="light"] {
   --bg: #FFFFFF; --surface: #FCFCFD; --soft: #F4F5F7; --line: #DDE1E7;
   --fg: #0B0D12; --muted: #4B505A; --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -16px rgba(16, 24, 40, 0.22);
-  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D;
+  --time: #6D4AC9; --light: #855400; --entropy: #2F5BD3; --research: #A31D5D; --seminar: #24743A;
   --in: #4F46E5; --cor: #0A666F; --tx: #855400; color-scheme: light; }
 
 * { box-sizing: border-box; }
@@ -383,14 +383,14 @@ footer a { color: var(--entropy); text-decoration: none; }
           </div>
         </div>
       </article>
-      <article class="card wide" style="--c: var(--research)">
+      <article class="card wide" style="--c: var(--seminar)">
         <div class="motif" data-motif="paper" aria-hidden="true"></div>
         <div class="card-body">
           <span class="kicker">Seminar</span>
           <h2><a href="Seminar/session-01/slides.html" target="_blank" rel="noopener">Data Science Seminar</a></h2>
           <p>One recent paper per person: choose it, read it closely, judge the evidence, and present it in 12 minutes.</p>
           <div class="card-foot">
-            <span class="enter" aria-hidden="true">Open Session 1 <i>→</i></span>
+            <span class="enter" aria-hidden="true">Open slides <i>→</i></span>
           </div>
         </div>
       </article>
