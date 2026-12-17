@@ -6,7 +6,8 @@ name: Deploy to GitHub Pages
 #                                             (next term, instructor-only via Cloudflare Access)
 #
 # 2026-12-12: every course folder is its own public repo, mounted here as a submodule
-# (INCORTX/course-computer-vision, course-signal-processing, course-data-analytics, course-advanced-project).
+# (INCORTX/course-computer-vision, course-signal-processing, course-data-analytics, course-advanced-project,
+# course-seminar).
 # A push to a course repo deploys nothing: bump its pointer here and push, which runs this workflow.
 # The CV preview branch now lives in the CV repo, which cannot start this workflow without a token,
 # so after pushing cv-next run:  gh workflow run deploy.yml -R INCORTX/INCORTX.github.io

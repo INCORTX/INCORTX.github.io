@@ -18,3 +18,7 @@
 	path = special-project-latex
 	url = https://github.com/INCORTX/special-project-latex.git
 	branch = main
+[submodule "Seminar"]
+	path = Seminar
+	url = https://github.com/INCORTX/course-seminar.git
+	branch = master

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>INCORTX Classes</title>
-<meta name="description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics and Advanced Project.">
+<meta name="description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics, Advanced Project and Data Science Seminar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://classes.incortx.com/">
 <meta property="og:site_name" content="INCORTX Classes">
 <meta property="og:title" content="INCORTX Classes · Time. Light. Entropy.">
-<meta property="og:description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics and Advanced Project.">
+<meta property="og:description" content="Slides, labs and project briefs for Signal Processing, Computer Vision, Data Analytics, Advanced Project and Data Science Seminar.">
 <meta property="og:image" content="https://classes.incortx.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -383,6 +383,17 @@ footer a { color: var(--entropy); text-decoration: none; }
           </div>
         </div>
       </article>
+      <article class="card wide" style="--c: var(--research)">
+        <div class="motif" data-motif="paper" aria-hidden="true"></div>
+        <div class="card-body">
+          <span class="kicker">Seminar</span>
+          <h2><a href="Seminar/session-01/slides.html" target="_blank" rel="noopener">Data Science Seminar</a></h2>
+          <p>One recent paper per person: choose it, read it closely, judge the evidence, and present it in 12 minutes.</p>
+          <div class="card-foot">
+            <span class="enter" aria-hidden="true">Open Session 1 <i>→</i></span>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="resources" class="talks" aria-labelledby="resources-h">
@@ -532,6 +543,7 @@ footer a { color: var(--entropy); text-decoration: none; }
       <path class="ray" d="M40,96 L160,66 L272,36" fill="none" stroke="currentColor" stroke-width="1.5"/>
       <path class="ray" d="M40,63 L272,69" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".6"/>`,
     // Research: five chapters, one line of argument running through them
+    paper: () => `<rect x="84" y="20" width="76" height="94" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>` + [36, 50, 78, 92].map((y, i) => `<path class="grid" d="M96,${y} H${i % 2 ? 136 : 148}"/>`).join('') + `<path d="M96,64 H148" stroke="currentColor" stroke-width="5" opacity=".55"/><path class="ray" d="M152,64 H186" stroke="currentColor" stroke-width="1.5"/><path d="M194,36 H244 a8,8 0 0 1 8,8 V76 a8,8 0 0 1 -8,8 H214 L200,98 V84 H194 a8,8 0 0 1 -8,-8 V44 a8,8 0 0 1 8,-8 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>` + [205, 219, 233].map((x) => `<circle cx="${x}" cy="60" r="3.5" fill="currentColor"/>`).join(''),
     research: () => `<path class="ray" d="M0,66 H320" stroke="currentColor" stroke-width="1.5"/>` + [0, 1, 2, 3, 4].map((i) => `<rect x="${25 + i * 56}" y="${46 - i * 4}" width="46" height="${40 + i * 8}" rx="6" fill="var(--soft)" stroke="currentColor" stroke-width="2.5"/><path d="M${35 + i * 56},60 h26 M${35 + i * 56},69 h${i % 2 ? 16 : 26} M${35 + i * 56},78 h${i % 2 ? 26 : 16}" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>`).join(''),
     // Entropy: 54 dots, clustered at rest; while hovered they alternate between scattered and clustered
     entropy: () => {
@@ -542,7 +554,7 @@ footer a { color: var(--entropy); text-decoration: none; }
     }
   };
   document.querySelectorAll('.motif').forEach((m) => {
-    m.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid ${m.dataset.motif === 'research' ? 'meet' : 'slice'}">${motifs[m.dataset.motif]()}</svg>`;
+    m.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid ${['research', 'paper'].includes(m.dataset.motif) ? 'meet' : 'slice'}">${motifs[m.dataset.motif]()}</svg>`;
   });
   const em = document.querySelector('[data-motif="entropy"]');
   if (em) {
